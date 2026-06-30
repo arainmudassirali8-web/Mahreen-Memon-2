@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahreen Memon | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@200;300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #c4785a;
+            --primary-light: #e8a87c;
+            --secondary: #a67c52;
+            --accent: #d4a574;
+            --rose: #f5e6d3;
+            --rose-light: #faf3eb;
+            --lavender: #e8ddd4;
+            --peach: #f0d5c0;
+            --cream: #fffbf7;
+            --white: #ffffff;
+            --text-dark: #5c3d2e;
+            --text-medium: #8b6b5a;
+            --text-light: #b89a8a;
+            --shadow-soft: 0 8px 32px rgba(196, 120, 90, 0.1);
+            --shadow-glow: 0 0 30px rgba(196, 120, 90, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #fdf8f3 50%, var(--rose-light) 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating Leaves Background */
+        .leaves {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 18px; height: 18px;
+            background: linear-gradient(135deg, var(--peach), var(--primary-light));
+            border-radius: 0 60% 0 60%;
+            animation: fall-leaf 14s infinite linear;
+            opacity: 0.3;
+        }
+
+        .leaf:nth-child(odd) {
+            background: linear-gradient(135deg, var(--lavender), var(--secondary));
+            border-radius: 60% 0 60% 0;
+        }
+
+        @keyframes fall-leaf {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+        }
+
+        /* Sparkle Background */
+        .sparkles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            animation: sparkle-float 10s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes sparkle-float {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 0.7; transform: scale(1); }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: hero-bounce 5s ease-in-out infinite;
+        }
+
+        @keyframes hero-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hero-photo {
+            width: 240px; height: 240px;
+            border-radius: 50%;
+            border: 5px solid var(--white);
+            box-shadow: 
+                0 0 0 5px var(--peach),
+                0 0 0 10px var(--rose),
+                0 20px 60px rgba(196, 120, 90, 0.2);
+            margin: 0 auto 35px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .hero-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 0 5px var(--peach),
+                0 0 0 10px var(--rose),
+                0 30px 80px rgba(196, 120, 90, 0.3);
+        }
+
+        .hero-photo::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-photo img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            font-weight: 400;
+            color: var(--primary);
+            text-shadow: 2px 2px 10px rgba(196, 120, 90, 0.15);
+            margin-bottom: 5px;
+            animation: name-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes name-glow {
+            from { text-shadow: 2px 2px 10px rgba(196, 120, 90, 0.15); }
+            to { text-shadow: 2px 2px 30px rgba(196, 120, 90, 0.3), 0 0 60px rgba(196, 120, 90, 0.08); }
+        }
+
+        .hero .surname {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .hero .tagline span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .hero-divider {
+            width: 80px; height: 3px;
+            background: linear-gradient(90deg, var(--peach), var(--primary), var(--secondary));
+            margin: 0 auto 30px;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .hero-divider::before,
+        .hero-divider::after {
+            content: '♥';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .hero-divider::before { left: -20px; }
+        .hero-divider::after { right: -20px; }
+
+        /* 3D Card Effect */
+        .card-3d {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(196, 120, 90, 0.08);
+            border-radius: 28px;
+            padding: 45px;
+            margin: 35px 0;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--peach), var(--primary), var(--secondary), var(--lavender));
+            border-radius: 28px 28px 0 0;
+        }
+
+        .card-3d::after {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(196, 120, 90, 0.06), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .card-3d:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: var(--shadow-glow), 0 25px 50px rgba(196, 120, 90, 0.12);
+            border-color: rgba(196, 120, 90, 0.15);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: none;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+            position: relative;
+            display: inline-block;
+            font-style: italic;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px; left: 0;
+            width: 50px; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .section-title::before {
+            content: '✿';
+            position: absolute;
+            right: -30px; top: 0;
+            color: var(--accent);
+            font-size: 1.2rem;
+            font-style: normal;
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 22px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245, 230, 211, 0.5));
+            border-radius: 18px;
+            border: 1px solid rgba(196, 120, 90, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(196, 120, 90, 0.04), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .contact-item:hover::before { opacity: 1; }
+
+        .contact-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(196, 120, 90, 0.15);
+            box-shadow: 0 15px 35px rgba(196, 120, 90, 0.1);
+        }
+
+        .contact-item i {
+            font-size: 1.4rem;
+            color: var(--primary);
+            width: 48px; height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            border-radius: 14px;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item:hover i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            transform: rotate(360deg) scale(1.1);
+            box-shadow: 0 5px 20px rgba(196, 120, 90, 0.25);
+        }
+
+        .contact-item .label {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item .value {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Profile Text */
+        .profile-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--text-medium);
+            text-align: justify;
+            font-weight: 400;
+        }
+
+        .profile-text .highlight {
+            color: var(--primary);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .profile-text .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, var(--peach), var(--primary));
+            border-radius: 2px;
+            opacity: 0.4;
+        }
+
+        /* Education Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 35px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--peach), var(--primary), var(--secondary), var(--lavender));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding-left: 35px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -41px; top: 6px;
+            width: 14px; height: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--peach), 0 0 15px rgba(196, 120, 90, 0.25);
+            animation: pulse-soft 3s infinite;
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px var(--peach), 0 0 15px rgba(196, 120, 90, 0.25); }
+            50% { transform: scale(1.15); box-shadow: 0 0 0 3px var(--peach), 0 0 25px rgba(196, 120, 90, 0.4); }
+        }
+
+        .timeline-year {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 8px 0;
+        }
+
+        .timeline-detail {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        .timeline-detail li {
+            list-style: none;
+            position: relative;
+            padding-left: 22px;
+            margin: 8px 0;
+        }
+
+        .timeline-detail li::before {
+            content: '♥';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.7rem;
+            top: 3px;
+        }
+
+        /* Work Experience */
+        .work-intro {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+            line-height: 2;
+            border-left: 3px solid var(--primary);
+            padding-left: 25px;
+            background: linear-gradient(90deg, rgba(196, 120, 90, 0.03), transparent);
+            padding: 20px 25px;
+            border-radius: 0 16px 16px 0;
+        }
+
+        .work-list {
+            list-style: none;
+        }
+
+        .work-list li {
+            position: relative;
+            padding: 16px 22px;
+            margin: 12px 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(245, 230, 211, 0.3));
+            border-radius: 16px;
+            border-left: 3px solid var(--primary);
+            transition: all 0.4s ease;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text-medium);
+        }
+
+        .work-list li:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(245, 230, 211, 0.5));
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(196, 120, 90, 0.08);
+        }
+
+        .work-list li::before {
+            content: '✿';
+            color: var(--primary);
+            margin-right: 12px;
+            font-size: 0.8rem;
+        }
+
+        .work-list .current {
+            border-left-color: var(--secondary);
+            background: linear-gradient(135deg, rgba(166, 124, 82, 0.05), rgba(255, 255, 255, 0.7));
+        }
+
+        .work-list .current:hover {
+            background: linear-gradient(135deg, rgba(166, 124, 82, 0.08), rgba(255, 255, 255, 0.9));
+            box-shadow: 0 10px 30px rgba(166, 124, 82, 0.1);
+        }
+
+        .work-list .current::before {
+            color: var(--secondary);
+            animation: blink-soft 2s infinite;
+        }
+
+        @keyframes blink-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .recent-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.65rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-left: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            animation: badge-soft 2.5s infinite;
+            box-shadow: 0 3px 15px rgba(196, 120, 90, 0.25);
+        }
+
+        @keyframes badge-soft {
+            0%, 100% { box-shadow: 0 3px 15px rgba(196, 120, 90, 0.25); }
+            50% { box-shadow: 0 3px 25px rgba(196, 120, 90, 0.4); }
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(245, 230, 211, 0.4));
+            border-radius: 50px;
+            border: 1px solid rgba(196, 120, 90, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 0; height: 100%;
+            background: linear-gradient(90deg, rgba(196, 120, 90, 0.06), transparent);
+            transition: width 0.5s ease;
+        }
+
+        .skill-item:hover::before { width: 100%; }
+
+        .skill-item:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: rgba(196, 120, 90, 0.15);
+            box-shadow: 0 10px 25px rgba(196, 120, 90, 0.08);
+        }
+
+        .skill-item i {
+            color: var(--primary);
+            font-size: 1.1rem;
+            width: 32px; height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+
+        .skill-item span {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        /* Certificates */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 15px;
+        }
+
+        .cert-item {
+            padding: 16px 22px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(232, 221, 212, 0.2));
+            border-radius: 16px;
+            border-left: 3px solid var(--secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: all 0.4s ease;
+        }
+
+        .cert-item:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(232, 221, 212, 0.3));
+            transform: translateX(8px);
+            box-shadow: 0 10px 25px rgba(166, 124, 82, 0.08);
+        }
+
+        .cert-item i {
+            color: var(--secondary);
+            margin-top: 4px;
+            font-size: 0.9rem;
+            width: 28px; height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(166, 124, 82, 0.08);
+            border-radius: 8px;
+        }
+
+        .cert-item span {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-medium);
+        }
+
+        /* Scroll Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .nav-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(196, 120, 90, 0.2);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .nav-dot:hover, .nav-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 15px rgba(196, 120, 90, 0.3);
+            transform: scale(1.4);
+        }
+
+        .nav-dot::after {
+            content: attr(data-label);
+            position: absolute;
+            right: 22px; top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.7rem;
+            color: var(--primary);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-dot:hover::after { opacity: 1; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--peach), var(--primary));
+            border-radius: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero .surname { font-size: 1.8rem; letter-spacing: 4px; }
+            .section-title { font-size: 1.8rem; }
+            .card-3d { padding: 30px; }
+            .nav-dots { display: none; }
+            .footer-grid { grid-template-columns: 1fr !important; }
+            .footer-name { font-size: 2.5rem !important; }
+        }
+
+        /* ===== STYLISH FOOTER ===== */
+        .footer {
+            position: relative;
+            margin-top: 80px;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--peach), var(--primary), var(--secondary), var(--lavender), transparent);
+            animation: footer-line-glow 4s infinite;
+        }
+
+        @keyframes footer-line-glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .footer-top {
+            background: linear-gradient(180deg, rgba(255, 251, 247, 0.95), rgba(245, 230, 211, 0.5));
+            padding: 70px 40px 50px;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(196, 120, 90, 0.06);
+            position: relative;
+        }
+
+        .footer-top::after {
+            content: '✿ ✿ ✿';
+            position: absolute;
+            top: 20px; left: 50%;
+            transform: translateX(-50%);
+            color: var(--peach);
+            font-size: 1rem;
+            letter-spacing: 15px;
+            opacity: 0.6;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand .footer-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--primary);
+            text-shadow: 2px 2px 10px rgba(196, 120, 90, 0.1);
+            margin-bottom: 5px;
+        }
+
+        .footer-brand .footer-tagline {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 2;
+            font-weight: 500;
+        }
+
+        .footer-col-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--primary);
+            text-transform: none;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .footer-col-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 25px; height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(196, 120, 90, 0.05);
+            font-weight: 400;
+        }
+
+        .footer-link:last-child { border-bottom: none; }
+
+        .footer-link:hover {
+            color: var(--primary);
+            transform: translateX(8px);
+        }
+
+        .footer-link i {
+            width: 32px; height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            border-radius: 10px;
+            font-size: 0.8rem;
+            transition: all 0.4s ease;
+            color: var(--primary);
+        }
+
+        .footer-link:hover i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            transform: rotate(360deg);
+        }
+
+        .footer-bottom {
+            background: linear-gradient(180deg, var(--cream), var(--rose-light));
+            padding: 30px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-bottom::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 150px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--peach), transparent);
+        }
+
+        .footer-bottom-text {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .footer-bottom-text .heart {
+            color: var(--primary);
+            animation: heartbeat-soft 1.8s infinite;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .footer-bottom-text .name-highlight {
+            color: var(--primary);
+            font-weight: 700;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        @keyframes heartbeat-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .footer-social a {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            border: 1px solid rgba(196, 120, 90, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .footer-social a:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(196, 120, 90, 0.25);
+        }
+
+        /* Decorative Corner Flowers */
+        .corner-flower {
+            position: fixed;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.12;
+            font-size: 8rem;
+            color: var(--primary);
+            animation: flower-sway 8s ease-in-out infinite;
+        }
+
+        .corner-flower.top-left {
+            top: -20px; left: -20px;
+            transform: rotate(-15deg);
+        }
+
+        .corner-flower.bottom-right {
+            bottom: -20px; right: -20px;
+            transform: rotate(165deg);
+            animation-delay: -4s;
+        }
+
+        @keyframes flower-sway {
+            0%, 100% { transform: rotate(-15deg) scale(1); }
+            50% { transform: rotate(-10deg) scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative Corner Flowers -->
+    <div class="corner-flower top-left">❀</div>
+    <div class="corner-flower bottom-right">❀</div>
+
+    <!-- Floating Leaves -->
+    <div class="leaves" id="leaves"></div>
+
+    <!-- Sparkles -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" data-label="Home" onclick="scrollToSection('hero')"></div>
+        <div class="nav-dot" data-label="Contact" onclick="scrollToSection('contact')"></div>
+        <div class="nav-dot" data-label="Profile" onclick="scrollToSection('profile')"></div>
+        <div class="nav-dot" data-label="Education" onclick="scrollToSection('education')"></div>
+        <div class="nav-dot" data-label="Skills" onclick="scrollToSection('skills')"></div>
+        <div class="nav-dot" data-label="Experience" onclick="scrollToSection('experience')"></div>
+        <div class="nav-dot" data-label="Certificates" onclick="scrollToSection('certificates')"></div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-photo">
+                    <img src="https://i.postimg.cc/rF90pfX7/Whats-App-Image-2026-06-30-at-11-42-14-AM.jpg" alt="Mahreen Memon">
+                </div>
+                <h1>Mahreen</h1>
+                <div class="surname">Memon</div>
+                <div class="hero-divider"></div>
+                <div class="tagline">
+                    <span>Multilingual Educator</span> | Creative Writer | Video Editor<br>
+                    Delivering Compelling Stories & Engaging Content
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="scroll-reveal">
+            <div class="card-3d">
+                <h2 class="section-title">Get in Touch</h2>
+                <div class="contact-grid">
+                    <a href="https://wa.me/923152554374" target="_blank" class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <div class="label">WhatsApp</div>
+                            <div class="value">0315 2554374</div>
+                        </div>
+                    </a>
+                    <a href="tel:03701053712" class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <div class="label">Contact</div>
+                            <div class="value">03701053712</div>
+                        </div>
+                    </a>
+                    <a href="mailto:Mahreen.student.gcuh.edu.pk@gmail.com" class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <div class="label">Email</div>
+                            <div class="value">Mahreen.student.gcuh.edu.pk@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="https://www.google.com/maps/search/Khursheed+town+near+meer+general+store+Hyderabad+Pakistan" target="_blank" class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <div class="label">Address</div>
+                            <div class="value">Khursheed town near meer general store</div>
+                        </div>
+                    </a>
+                    <a href="https://www.facebook.com/share/14cQSZVn8ac/" target="_blank" class="contact-item">
+                        <i class="fab fa-facebook-f"></i>
+                        <div>
+                            <div class="label">Facebook</div>
+                            <div class="value">Mahreen Memon</div>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/mahreen_memon01?igsh=MXQ0MDRsM3dobm00eA==" target="_blank" class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <div class="label">Instagram</div>
+                            <div class="value">@mahreen_memon01</div>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mahreen-memon-124a7531b/" target="_blank" class="contact-item">
+                        <i class="fab fa-linkedin-in"></i>
+                        <div>
+                            <div class="label">LinkedIn</div>
+                            <div class="value">mahreen-memon-124a7531b</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="scroll-reveal">
+            <div class="card-3d">
+                <h2 class="section-title">About Me</h2>
+                <p class="profile-text">
+                    I am a <span class="highlight">dynamic and creative professional</span> specializing in <span class="highlight">English & Sindhi teaching</span>, and specific subjects, delivering engaging and student-centered learning experiences across multiple subjects.
+                    <br><br>
+                    I am also a skilled <span class="highlight">video editor and storytelling specialist</span>, creating impactful visual and written content aligned with modern digital trends.
+                    <br><br>
+                    I bring strong expertise in <span class="highlight">project management, communication, and leadership</span>, with the ability to manage classrooms and deliver high-quality, results-driven work.
+                </p>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="scroll-reveal">
+            <div class="card-3d">
+                <h2 class="section-title">Education</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022 - 2023</div>
+                        <div class="timeline-title">Gov. Nazareth Girls Degree College, Hyderabad</div>
+                        <ul class="timeline-detail">
+                            <li>Intermediate</li>
+                            <li>Grade: A</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024 - 2027</div>
+                        <div class="timeline-title">Government College University, Hyderabad</div>
+                        <ul class="timeline-detail">
+                            <li>Continue in B.Ed-H Elementary (3rd Year)</li>
+                            <li>3.98 GPA (in last semester)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="scroll-reveal">
+            <div class="card-3d">
+                <h2 class="section-title">My Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item"><i class="fas fa-tasks"></i><span>Project Management</span></div>
+                    <div class="skill-item"><i class="fas fa-shopping-cart"></i><span>E-Commerce</span></div>
+                    <div class="skill-item"><i class="fas fa-chalkboard-teacher"></i><span>Lesson Planning</span></div>
+                    <div class="skill-item"><i class="fas fa-users"></i><span>Student Engagement</span></div>
+                    <div class="skill-item"><i class="fas fa-video"></i><span>Video Editor</span></div>
+                    <div class="skill-item"><i class="fas fa-people-group"></i><span>Teamwork</span></div>
+                    <div class="skill-item"><i class="fas fa-file-alt"></i><span>Resume & CV Writer</span></div>
+                    <div class="skill-item"><i class="fas fa-presentation-screen"></i><span>Effective Presentation Creator</span></div>
+                    <div class="skill-item"><i class="fas fa-clock"></i><span>Time Management</span></div>
+                    <div class="skill-item"><i class="fas fa-school"></i><span>Classroom Management</span></div>
+                    <div class="skill-item"><i class="fas fa-crown"></i><span>Leadership</span></div>
+                    <div class="skill-item"><i class="fas fa-comments"></i><span>Effective Communication</span></div>
+                    <div class="skill-item"><i class="fas fa-brain"></i><span>Critical Thinking</span></div>
+                    <div class="skill-item"><i class="fas fa-pen-fancy"></i><span>Story Writer</span></div>
+                    <div class="skill-item"><i class="fas fa-book-open"></i><span>Teaching Specific Subjects (English, Sindhi, Science, Maths)</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="scroll-reveal">
+            <div class="card-3d">
+                <h2 class="section-title">Work Experience</h2>
+                <div class="work-intro">
+                    I am a creative and dedicated individual with experience in teaching at local schools and learning centers. I also have skills in video editing, story writing, and art at an intermediate level. I am active on social media and enjoy creating engaging content. I am eager to learn, grow, and contribute my skills in a professional environment.
+                </div>
+                <ul class="work-list">
+                    <li>Completed <strong>Teaching Internship</strong> with a focus on instructional delivery and effective classroom management.</li>
+                    <li>Gained <strong>3 months</strong> of teaching experience as an intern at <strong>Government Girls Beraas Colony School</strong>.</li>
+                    <li>Actively contributed to educational initiatives and volunteer work in university seminars.</li>
+                    <li>Participated in academic seminars and curriculum development discussions.</li>
+                    <li>Designed and implemented structured lesson plans and reflective teaching reports.</li>
+                    <li>Applied strong classroom leadership and student engagement strategies.</li>
+                    <li>Integrated educational technology tools to enhance learning outcomes.</li>
+                    <li>Completed <strong>4 months</strong> of professional experience at <strong>Wisdom Academy</strong>, contributing to academic support and student management.</li>
+                    <li>Gained <strong>8 months</strong> of teaching experience at <strong>Jinnah Mission High School</strong>, delivering lessons, managing classrooms, and supporting student learning outcomes.</li>
+                    <li>I have successfully completed a <strong>1-month internship program at Smart Ways</strong>, where I gained practical industry exposure and foundational professional experience.</li>
+                    <li class="current">Currently, I am serving as an <strong>English Language Instructor</strong> at the <strong>I Can Cambridge Institute of Coaching and English Language</strong>. <span class="recent-badge">Current</span></li>
+                    <li class="current">Alongside this role, I am also working as an <strong>E-commerce Instructor</strong> at <strong>Wisdom Academy of Technology, Qasimabad</strong>. <span class="recent-badge">Current</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="scroll-reveal">
+            <div class="card-3d">
+                <h2 class="section-title">Certificates & Achievements</h2>
+                <div class="cert-grid">
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>E-Commerce</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Google AI Essentials</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Certificate of Internship</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Artwork and Photography</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Certificate in Creative Writing</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Certificate in Empowering Youth for a Sustainable Future</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Certificate in Youth Engagement in Community Service and Volunteerism Activities</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Participation in Hand Poster Competition</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Successfully completed Sam's English Speaking Club at Horizons</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Secured 2nd Position in Debate Competition at Horizons</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Participated in 1K Business Challenge at Government College University (GCU)</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Secured 3rd Position in Declamation Competition at Government College University (GCU)</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Completed English for Media Literacy (21st Century Skills) - Open MOOC</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Successfully completed a 6-Month English Works Program (274 hours) Sponsored by the Regional English Language Office (RELO), U.S. Embassy Islamabad</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Covered Business English and 21st Century Employability Skills Implemented at Government College (GC)</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Awarded Certificate of Conference Presenter - English Works Program</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>Recognized as Student of the Month (October 2023) - English Works Program</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>3rd Prize in Sindhi Creative Writing in the Talent Festival at GCUH 2024</span></div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i><span>4th Prize in Urdu Creative Writing in the Talent Festival at GCUH 2024</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== STYLISH FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <div class="footer-name">Mahreen Memon</div>
+                    <div class="footer-tagline">
+                        Multilingual Educator<br>
+                        Creative Writer & Video Editor<br>
+                        Delivering Compelling Stories
+                    </div>
+                    <div class="footer-social">
+                        <a href="https://wa.me/923152554374" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:Mahreen.student.gcuh.edu.pk@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.facebook.com/share/14cQSZVn8ac/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mahreen_memon01?igsh=MXQ0MDRsM3dobm00eA==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/mahreen-memon-124a7531b/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="footer-col">
+                    <div class="footer-col-title">Contact</div>
+                    <a href="tel:03152554374" class="footer-link">
+                        <i class="fas fa-phone"></i>
+                        <span>0315 2554374</span>
+                    </a>
+                    <a href="tel:03701053712" class="footer-link">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>03701053712</span>
+                    </a>
+                    <a href="mailto:Mahreen.student.gcuh.edu.pk@gmail.com" class="footer-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>Mahreen.student.gcuh.edu.pk@gmail.com</span>
+                    </a>
+                </div>
+
+                <!-- Social Column -->
+                <div class="footer-col">
+                    <div class="footer-col-title">Social</div>
+                    <a href="https://www.facebook.com/share/14cQSZVn8ac/" target="_blank" class="footer-link">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="https://www.instagram.com/mahreen_memon01?igsh=MXQ0MDRsM3dobm00eA==" target="_blank" class="footer-link">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mahreen-memon-124a7531b/" target="_blank" class="footer-link">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+
+                <!-- Address Column -->
+                <div class="footer-col">
+                    <div class="footer-col-title">Address</div>
+                    <a href="https://www.google.com/maps/search/Khursheed+town+near+meer+general+store+Hyderabad+Pakistan" target="_blank" class="footer-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Khursheed town</span>
+                    </a>
+                    <a href="https://www.google.com/maps/search/Khursheed+town+near+meer+general+store+Hyderabad+Pakistan" target="_blank" class="footer-link">
+                        <i class="fas fa-store"></i>
+                        <span>Near Meer General Store</span>
+                    </a>
+                    <a href="https://www.google.com/maps/search/Khursheed+town+near+meer+general+store+Hyderabad+Pakistan" target="_blank" class="footer-link">
+                        <i class="fas fa-city"></i>
+                        <span>Hyderabad, Pakistan</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-text">
+                Crafted with <span class="heart">♥</span> by <span class="name-highlight">Mahreen Memon</span> | 2026
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Floating Leaves
+        const leavesContainer = document.getElementById('leaves');
+        for (let i = 0; i < 15; i++) {
+            const l = document.createElement('div');
+            l.className = 'leaf';
+            l.style.left = Math.random() * 100 + '%';
+            l.style.animationDelay = Math.random() * 14 + 's';
+            l.style.animationDuration = (Math.random() * 8 + 12) + 's';
+            l.style.width = Math.random() * 10 + 8 + 'px';
+            l.style.height = l.style.width;
+            leavesContainer.appendChild(l);
+        }
+
+        // Sparkles
+        const sparklesContainer = document.getElementById('sparkles');
+        for (let i = 0; i < 30; i++) {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.animationDelay = Math.random() * 10 + 's';
+            s.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            sparklesContainer.appendChild(s);
+        }
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navigation Dots
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update active dot on scroll
+        const sections = ['hero', 'contact', 'profile', 'education', 'skills', 'experience', 'certificates'];
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                        current = section;
+                    }
+                }
+            });
+            
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', sections[index] === current);
+            });
+        });
+
+        // 3D Tilt Effect on Cards
+        document.querySelectorAll('.card-3d').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 30;
+                const rotateY = (centerX - x) / 30;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
